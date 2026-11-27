@@ -21,7 +21,7 @@ const stepLabels = [
  */
 export function FeaturedProjectCard({ project, index }: FeaturedProjectCardProps) {
   const accentHex = index % 2 === 0 ? '#FFD200' : '#FF7A18';
-  const { period, team, role, points, outcome, outcomeLabel } = project.featured;
+  const { period, team, role, points, outcome, outcomeLabel, notes = [], flow = [] } = project.featured;
   // 既定の見出しはピクセルフォント、日本語の見出しは読みやすいドットフォントで出す
   const outcomeHeading = outcomeLabel ? (
     <span className="font-dot text-xs font-bold" style={{ color: accentHex }}>★ {outcomeLabel}</span>
@@ -153,6 +153,31 @@ export function FeaturedProjectCard({ project, index }: FeaturedProjectCardProps
         <div className="md:col-span-3 flex flex-col p-4 md:p-5">
           <p className="font-dot text-[#B7B29A] text-xs leading-relaxed mb-4">{project.description}</p>
 
+          {flow.length > 0 ? (
+            <ol className="grid sm:grid-cols-3 gap-2 mb-4">
+              {flow.map((step, i) => (
+                <li
+                  key={step.title}
+                  className="relative p-3"
+                  style={{ background: 'rgba(0,0,0,0.3)', border: `2px solid ${accentHex}` }}
+                >
+                  <div className="font-pixel text-[8px] mb-1" style={{ color: accentHex }}>STEP {i + 1}</div>
+                  <div className="font-dot text-sm font-bold text-[#F5F1E0] mb-1">{step.title}</div>
+                  <div className="font-dot text-[11px] text-[#B7B29A] leading-snug">{step.text}</div>
+                  {i < flow.length - 1 ? (
+                    <span
+                      className="hidden sm:block absolute -right-[13px] top-1/2 -translate-y-1/2 z-10 font-pixel text-[10px]"
+                      style={{ color: accentHex }}
+                      aria-hidden="true"
+                    >
+                      ▶
+                    </span>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          ) : null}
+
           <div className="space-y-3 mb-4">
             {points.map((point, i) => (
               <div key={i} className="p-3" style={{ background: 'rgba(0,0,0,0.3)', border: '2px solid var(--line)' }}>
@@ -169,6 +194,21 @@ export function FeaturedProjectCard({ project, index }: FeaturedProjectCardProps
               </div>
             ))}
           </div>
+
+          {notes.map((note) => (
+            <div
+              key={note.heading}
+              className="p-3 mb-4"
+              style={{ border: `2px dashed ${accentHex}`, background: 'rgba(0,0,0,0.25)' }}
+            >
+              <div className="font-dot text-xs font-bold mb-1.5" style={{ color: accentHex }}>▶ {note.heading}</div>
+              <div className="space-y-2">
+                {note.paragraphs.map((p) => (
+                  <p key={p} className="font-dot text-xs text-[#B7B29A] leading-relaxed">{p}</p>
+                ))}
+              </div>
+            </div>
+          ))}
 
           {outcomes.length === 1 ? (
             <div className="flex gap-2 items-start mb-4">
@@ -196,9 +236,6 @@ export function FeaturedProjectCard({ project, index }: FeaturedProjectCardProps
           </div>
 
           <div className="flex flex-wrap items-center gap-4 pt-3 mt-auto" style={{ borderTop: '2px solid var(--line)' }}>
-            {links.length === 0 && deliverables.length === 0 ? (
-              <span className="font-pixel text-[9px] text-[#6b6a58]">IN DEVELOPMENT</span>
-            ) : null}
             {pastVideos.length > 0 ? (
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span className="font-dot text-[11px] text-[#6b6a58]">補足：過去の映像</span>

@@ -13,6 +13,11 @@ import archeiaHordeImg from './thumbnails/archeia/cur_01_horde.webp'
 import archeiaPerkImg from './thumbnails/archeia/cur_02_perk_selection.webp'
 import archeiaFrostImg from './thumbnails/archeia/cur_03_frost_ex.webp'
 import archeiaLastRitesImg from './thumbnails/archeia/cur_04_last_rites.webp'
+import shikiriTitleImg from './thumbnails/shikiri/01_title.webp'
+import shikiriMemoryImg from './thumbnails/shikiri/02_memory_chat.webp'
+import shikiriCardImg from './thumbnails/shikiri/03_generated_card.webp'
+import shikiriBattleImg from './thumbnails/shikiri/04_battle.webp'
+import shikiriMapImg from './thumbnails/shikiri/05_map.webp'
 import archeiaCrabImg from './thumbnails/archeia/03_boss_crab.webp'
 import archeiaSnakeImg from './thumbnails/archeia/04_boss_snake.webp'
 import archeiaFrogImg from './thumbnails/archeia/05_boss_frog.webp'
@@ -34,6 +39,8 @@ export interface FeaturedDetail {
   points: CasePoint[];
   outcome?: string | string[]; // 受賞・順位・評価・技術的な見どころなど全体の成果（配列なら箇条書き）
   outcomeLabel?: string;       // outcome 欄の見出し（省略時は「★ RESULT」）
+  notes?: { heading: string; paragraphs: string[] }[]; // 振り返り・学びなど、課題→工夫→結果の型に収まらない文章
+  flow?: { title: string; text: string }[]; // 作品の核となる遊びの流れ（概要の下にステップで表示）
 }
 
 /** 代表作カードの上部に大きく出す成果物リンク（デモ動画・ビルド・ソースなど） */
@@ -259,7 +266,88 @@ export const projects: Project[] = [
       outcome: 'サイバーエージェント プロトスプリントリーグ参加作品（初の本格チーム開発）',
     },
   },
-
+  {
+    id: 'Shikiri',
+    title: '四季（シキ）り直し、お願いします！',
+    thumbnail: shikiriTitleImg,
+    videoUrl: 'https://youtu.be/srr7Pp5OGPA',
+    gallery: [
+      {
+        src: shikiriTitleImg,
+        caption: 'タイトル画面',
+        alt: '桜・紅葉・雪の季節が並ぶキャンパスを背景に、「四季り直し、お願いします！」のロゴと「はじめる」ボタンが表示されたタイトル画面',
+      },
+      {
+        src: shikiriMemoryImg,
+        caption: '思い出チャット：AIの質問に、自分の思い出で答える（モックAIでの表示例）',
+        alt: 'スマートフォン風の画面で、AIの質問に大学生活の思い出を文章で答える「思い出チャット」が開かれている画面',
+      },
+      {
+        src: shikiriCardImg,
+        caption: '答えた思い出から、AIがカードを生成（モックAIでの表示例）',
+        alt: 'スマートフォン風の画面に、思い出チャットの内容から生成されたカードが表示され、デッキに加えるか選んでいる画面',
+      },
+      {
+        src: shikiriBattleImg,
+        caption: 'コストは「秒」。残り時間と戦うタイマー制バトル',
+        alt: '教室を背景に、残り時間のタイマーと手札のカード5枚が並び、敵「花粉症」と戦っているバトル画面',
+      },
+      {
+        src: shikiriMapImg,
+        caption: '4月〜翌3月の一年をマップで進む',
+        alt: 'スマートフォン風の地図アプリで、4月から6月の行き先のマスが並んでいるマップ画面',
+      },
+    ],
+    description:
+      'プレイヤーが大学生活の思い出をAIとのチャットで答えると、AIがその内容からカードの名前・効果・絵をその場で生成するカードゲームです。用意された山札から引くのではなく、自分の言葉から生まれた世界に一枚のカードでデッキを組むので、同じデッキは二度とできません。舞台は大学生の一年（4月〜翌3月）。花粉症や帰省ラッシュなど季節の困りごとが敵となり、コストが「秒」のタイマー制バトルで、最後に待つ「卒論」を目指します。普段使っているUnityとは異なる環境で、初対面のメンバーと3日間で制作し、試遊とポスターセッションで作品を紹介しました。',
+    tech: ['Python', 'FastAPI', 'JavaScript', 'Azure OpenAI', 'GitHub Copilot'],
+    featured: {
+      period: '2026年10月31日〜11月2日（3日間）',
+      team: '3人チーム（初対面のメンバー）',
+      role: '主にAIによるカード生成とバトルシステムの実装を担当しました。プレイヤーとのチャット内容をもとに、生成AIがカードの名前・性能・効果を決める仕組みを作りました。',
+      flow: [
+        { title: '思い出を答える', text: 'AIの質問に、自分の大学生活の思い出で答える' },
+        { title: 'AIがカードを生成', text: 'カードの名前・効果テキスト・絵を、その場で作る' },
+        { title: 'デッキに加えて戦う', text: '世界に一枚のカードで、タイマー制バトルに挑む' },
+      ],
+      points: [
+        {
+          challenge: 'AIに自由にカードを作らせると、強すぎるカードや遊びに合わない効果が生まれ、バランスが崩れる',
+          approach: 'AIにはカードの名前・効果・絵を提案させ、使える効果の種類や効果量の上限、コストはサーバー側のルールで確定する形にした。生成に失敗したときはトークンを減らさない',
+          result: 'AIならではの目新しさを残しながら、ゲームとして成り立つ強さに収めた',
+        },
+        {
+          challenge: 'AIを何度でも呼べると、カードを手に入れる喜びも難易度の手応えも薄れる',
+          approach: 'カードの生成にはトークンが必要で、トークンは戦闘やイベントで稼ぐ資源にした。トークンの価格で、AIを呼べる回数を調整できる',
+        },
+        {
+          challenge: 'カードゲームに、ハッカソンらしいスピード感を出したい',
+          approach: 'カードのコストをマナではなく「秒」にし、カードを使う・敵に攻撃される・考えている間も残り時間が減るタイマー制のバトルにした',
+          result: '時間をコストに払い、残り数秒で突破する緊張感が生まれた',
+        },
+        {
+          challenge: '3日間で、発表できる作品を確実に仕上げる',
+          approach: 'チーム内で進捗を共有し、仕様や実装を相談しながら、予定したスケジュールに沿って開発を進めた。前回のハッカソンでの経験を踏まえ、安定して動く版を確保することも意識した',
+        },
+      ],
+      notes: [
+        {
+          heading: '試遊を通じた振り返り',
+          paragraphs: [
+            'カード生成では、会話のどの部分がカードの名前や効果に反映されたかが分かりづらく、プレイヤーが「自分で作った」と感じられる見せ方に課題が残りました。バトルでは、序盤を簡単にしたことで、短い試遊の中で制限時間の緊張感を味わえる場面まで届きにくくなりました。主要な機能に触れるまでの流れや、UIの操作テンポにも改善の余地がありました。',
+            '次回は、仕様を決める段階で「プレイヤーに何を体験してほしいか」をチームで共有し、その体験を試せる最小限の形を早めに作ります。今回の作品であれば、会話で伝えたことがカードにどう反映されたかが分かり、そのカードをすぐ戦闘で使えるところまでを先に試します。カード生成と戦闘の実装が自分に集中した経験も踏まえ、試遊やバランス調整を具体的なタスクとして早めに分担し、結果に応じて優先順位を見直したいです。',
+          ],
+        },
+        {
+          heading: 'ハッカソンで得た学び',
+          paragraphs: [
+            '社員の方々から作品へのフィードバックをいただき、講演では『ドラゴンクエストX』の「おしゃべりスラミィ」や、QA・グラフィックチェックでのAI活用事例を伺いました。開発工程を支援する使い方と、プレイヤーの体験を作る使い方の両方に触れたことで、技術の選択肢を広く知り、作りたい体験や開発時間に合う方法を選ぶ力を伸ばしたいと感じました。',
+          ],
+        },
+      ],
+      outcome: 'スクウェア・エニックス AIハッカソン参加作品。試遊とポスターセッションで発表',
+    },
+  },
   // ── その他の作品 ──
   {
     id: 'ShiroFlip',
