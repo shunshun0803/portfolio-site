@@ -9,20 +9,21 @@ import logicartaImg from './thumbnails/logicarta.png'
 import zombieShooterImg from './thumbnails/zombieShooter.jpg'
 import ShiroFlipImg from './thumbnails/ShiroFlipImg.jpg'
 import EggIncubatorImg from './thumbnails/AppIcon.png'
-import archeiaHordeImg from './thumbnails/archeia/cur_01_horde.webp'
-import archeiaPerkImg from './thumbnails/archeia/cur_02_perk_selection.webp'
-import archeiaFrostImg from './thumbnails/archeia/cur_03_frost_ex.webp'
-import archeiaLastRitesImg from './thumbnails/archeia/cur_04_last_rites.webp'
+import archeiaHordeImg from './thumbnails/archeia/v2_01_horde.webp'
+import archeiaPerkImg from './thumbnails/archeia/v2_02_blessing.webp'
+import archeiaFireImg from './thumbnails/archeia/v2_03_fire.webp'
+import archeiaAwakenImg from './thumbnails/archeia/v2_04_awaken.webp'
+import archeiaDragonImg from './thumbnails/archeia/v2_05_dragon.webp'
+import archeiaCrabImg from './thumbnails/archeia/v2_06_crab.webp'
+import archeiaFrogImg from './thumbnails/archeia/v2_07_frog.webp'
+import archeiaSnakeImg from './thumbnails/archeia/v2_08_snake.webp'
+import archeiaSharkImg from './thumbnails/archeia/v2_09_shark.webp'
+import archeiaArcheusImg from './thumbnails/archeia/v2_10_archeus.webp'
 import shikiriTitleImg from './thumbnails/shikiri/01_title.webp'
 import shikiriMemoryImg from './thumbnails/shikiri/02_memory_chat.webp'
 import shikiriCardImg from './thumbnails/shikiri/03_generated_card.webp'
 import shikiriBattleImg from './thumbnails/shikiri/04_battle.webp'
 import shikiriMapImg from './thumbnails/shikiri/05_map.webp'
-import archeiaCrabImg from './thumbnails/archeia/03_boss_crab.webp'
-import archeiaSnakeImg from './thumbnails/archeia/04_boss_snake.webp'
-import archeiaFrogImg from './thumbnails/archeia/05_boss_frog.webp'
-import archeiaFogImg from './thumbnails/archeia/06_fog_shrine.webp'
-import archeiaTempleImg from './thumbnails/archeia/07_temple.webp'
 
 /** 課題 → 工夫 → 結果 の1セット */
 export interface CasePoint {
@@ -79,78 +80,85 @@ export const projects: Project[] = [
       {
         src: archeiaHordeImg,
         caption: '第1章：機械兵の群れを斬り払う',
-        alt: '夜の草原で、主人公が特殊攻撃「ラストフューリー」を放ち、拠点の周りに集まった機械兵の群れを斬り払っている戦闘画面',
+        alt: '夜の草原で、主人公が光の柱の立つ斬撃を放ち、機械兵の群れをまとめて斬っている戦闘画面',
       },
       {
         src: archeiaPerkImg,
-        caption: '3枚から強化を選ぶ',
-        alt: 'レベルアップ時の「強化を選ぶ」画面。狂戦士「怒り」、残光「シャドウスラスト」、氷「永久凍土」の3枚のカードが並び、それぞれの効果が書かれている',
+        caption: 'レベルアップで「祝福」を1つ選ぶ',
+        alt: '「祝福を選ぶ」画面。残光「後光」、飛翔「蒼穹昇撃」、共通「鎧砕き」の3枚のカードが並んでいる',
       },
       {
-        src: archeiaFrostImg,
-        caption: '氷ビルドの強化特殊攻撃「フロストブルーム」',
-        alt: '主人公が氷の強化特殊攻撃「フロストブルーム」を放ち、青い氷の弧と光の柱が機械兵を巻き込んでいる画面',
+        src: archeiaFireImg,
+        caption: '業火ビルド：炎で広い範囲を攻撃',
+        alt: '主人公の斬撃に炎が重なり、周りの機械兵を燃やしている戦闘画面',
       },
       {
-        src: archeiaLastRitesImg,
-        caption: '古代機竜アルケイオンへのラストライツ',
-        alt: '赤い魔法陣の上で、遺跡の番人「古代機竜アルケイオン」にとどめの「LAST RITES」を決めた瞬間の画面',
+        src: archeiaAwakenImg,
+        caption: '覚醒：光の剣を飛ばして攻撃',
+        alt: '覚醒した主人公の周りに光の剣が浮かび、敵の群れへ飛んでいく画面',
+      },
+      {
+        src: archeiaDragonImg,
+        caption: '第1章のボス「空墜ちの古竜、ウラノス」',
+        alt: '赤い円の闘技場で、主人公が竜型の機械のボスに斬りかかっている画面',
       },
       {
         src: archeiaCrabImg,
-        caption: '第2章：カニ型の番人とのボス戦',
-        alt: '赤い円形の闘技場で、主人公が剣閃をまとった斬撃でカニ型の機械のボスに斬りかかっている画面',
+        caption: '第2章のボス「満潮の聖骸カルキノス」',
+        alt: '赤い円の闘技場で、主人公が大きなカニ型の機械のボスに斬りかかっている画面',
       },
       {
         src: archeiaFrogImg,
-        caption: '第3章：霧の湿地の番人「霧喰らいのバトラクス」',
-        alt: '赤い霧に包まれた湿地で、塔の前に現れたカエル型の機械のボス「霧喰らいのバトラクス」と主人公が向き合う画面',
-      },
-      {
-        src: archeiaFogImg,
-        caption: '第3章：霧の湿地の祠',
-        alt: '灰色の霧に包まれた湿地で、主人公が青く光る石の祠の前に立っている画面',
+        caption: '第3章のボス「澱み呑みの聖骸バトラクス」',
+        alt: '赤い霧の湿地で、主人公がカエル型の機械のボスに斬りかかっている画面',
       },
       {
         src: archeiaSnakeImg,
-        caption: '第4章：密林の寺院の番人「蛇神ナーガラジャ」',
-        alt: '夜の草原で、主人公が巨大な蛇型の機械のボス「蛇神ナーガラジャ」にとどめを決め、「LAST RITES」の文字が出ている画面',
+        caption: '第4章のボス「古蛇の聖骸ナーガラジャ」',
+        alt: '寺院の草地で、主人公が巨大な蛇型の機械のボスに斬り上げを当てている画面',
       },
       {
-        src: archeiaTempleImg,
-        caption: '第4章：密林の寺院',
-        alt: '密林に囲まれた石造りの寺院を上空から見下ろした景色',
+        src: archeiaSharkImg,
+        caption: '第5章のボス「嵐牙の聖骸テュポーン」',
+        alt: '嵐の要塞の甲板で、主人公がサメ型の機械のボスと戦っている画面',
+      },
+      {
+        src: archeiaArcheusImg,
+        caption: '第6章の最後のボス「永遠の鋳造者、アルケウス」',
+        alt: '溶岩に囲まれた闘技場で、炎の剣を持つ人型のボスと主人公が向き合っている画面',
       },
     ],
     deliverables: [
       {
-        label: 'デモ動画を見る',
-        meta: '2分13秒',
-        href: 'https://drive.google.com/file/d/16E1yYJWBQSAUaCWRxUOEnbi6rkexxume/view',
+        label: '紹介動画を見る',
+        meta: '2分23秒',
+        note: '全6章と9系統のビルドを紹介',
+        href: 'https://youtu.be/ANa9Hl2qNRw',
         primary: true,
       },
       {
-        label: 'Windows版を入手',
+        label: 'Windows版（旧版）を入手',
         meta: 'ZIP・約755 MB',
-        note: '展開して ARCHEIA.exe を起動',
+        note: '2026年11月時点の第1〜4章。展開して ARCHEIA.exe を起動',
         href: 'https://drive.google.com/file/d/1fkuYSKp_WtX2spuDDdiYyjdlKhlk4bMm/view',
       },
       {
-        label: 'ソースコードを見る',
+        label: 'ソースコード（旧版）を見る',
         meta: 'ZIP・約19 MB',
-        note: 'コード閲覧用。外部素材は同梱していません',
+        note: '2026年11月時点。外部素材は同梱していません',
         href: 'https://drive.google.com/file/d/1bA8GBBM-CZhmeyL5BUFbopdfgcx4S7vY/view',
       },
     ],
     pastVideos: [
+      { label: '2026年11月版デモ（第1〜4章）', url: 'https://drive.google.com/file/d/16E1yYJWBQSAUaCWRxUOEnbi6rkexxume/view' },
       { label: '旧版プレイデモ', url: 'https://youtu.be/YeUKxFf2Q2c' },
       { label: '旧版アクションデモ', url: 'https://youtu.be/8I0dVK6sgcQ' },
     ],
     description:
-      '『ARCHEIA — The Ember Rite』は、群れを一気に斬り払う爽快感と、ボスの攻撃を読んで反撃する緊張感を組み合わせた、個人制作の3Dアクションゲームです。灯守の少女となり、赤い光に侵された機械の番人に挑みます。草原から密林の寺院まで第1〜4章がプレイ可能です。△の短押しと長押しで特殊攻撃を使い分け、章ごとの強化で天空・残光・氷・灯の精・狂戦士の5系統のビルドを組めます。キャラクター・モーション・環境・音は購入／配布素材を使用しています。',
+      '『ARCHEIA — The Ember Rite』は、大勢の敵を倒していく集団戦と、相手の動きを見て避ける1対1のボス戦を組み合わせた、個人制作の三人称3Dアクションゲームです。全6章が完成しています。体力は時間とともに減り、敵を倒すと回復するため、攻め続けるほど有利になります。レベルアップで「祝福」を1つ選び、章ごとに9系統のビルドを組めます。キャラクター・モーション・環境・音の一部には購入／配布素材と生成AIを使用しています。',
     tech: ['Unity 6', 'URP', 'C#', 'VContainer', 'R3', 'UniTask', 'RenderGraph'],
     featured: {
-      period: '2026年9月〜（制作中）',
+      period: '2026年9月〜12月',
       team: '個人（AIコーディングツールと分担）',
       role: 'ゲームの企画、戦闘システムの設計、実装方針の決定を担当しました。主人公のAnimator ControllerとCinemachineのロックオンカメラを自分で組み、主人公・雑魚・ボスの行動状態に応じたモーションの切り替えを試遊で確認し、調整しました。コード実装の多くにはClaude Codeを活用し、コードレビューとテストプレイを通じて、攻撃のタイミングやボスの予備動作の読みやすさを改善しました。',
       points: [
@@ -175,13 +183,19 @@ export const projects: Project[] = [
           result: '感覚的な不満を、数値で原因を特定して解消',
         },
         {
-          challenge: '試遊で「何をすればいいか分からない」「2章が1章の焼き直し」と言われた',
-          approach: '撃破ノルマを拠点制圧に変え、撃破報酬での成長要素を追加。2章には水門防衛戦と潜り兵を新しく作った',
+          challenge: '9系統のビルドで、同じ敵でも倒しやすさが大きく変わってしまう。',
+          approach: '強すぎる系統は派手な見た目を残し、威力・当たる回数・範囲だけを直した。修羅は特殊攻撃の倍率を2.8倍から2.1倍に、残光は残像の威力を28から16に下げた',
+          result: '特殊攻撃に偏らないよう通常攻撃も35%強くし、系統ごとの個性を残したまま強さの差を縮めた',
+        },
+        {
+          challenge: 'ボスが、育ったビルドではすぐに倒せ、体力を増やすと固いだけの相手になる。',
+          approach: '章ごとの目標を表にして外れているボスを探し、体力ではなく、行動の速さ・フェイント・急接近・攻撃後に離れる動きで強くした',
+          result: '倍率を1つのファイルに集め、6章分をまとめて調整できるようにした',
         },
       ],
       outcomeLabel: '設計・共通部品',
       outcome: [
-        '戦闘や進行のルールをUnityのコンポーネントから分離し、EditModeテストで検証',
+        '戦闘や進行のルールをUnityのコンポーネントから分離し、約1,090件のEditModeテストで検証',
         'ボタンの連打・二重実行の防止と、画面を破棄するときのイベント購読解除を共通パッケージ化',
       ],
     },

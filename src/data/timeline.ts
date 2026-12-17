@@ -29,7 +29,7 @@ export const timeline: TimelineEvent[] = [
   {
     date: '2026.09〜',
     title: '3Dアクション「ARCHEIA」制作開始',
-    detail: '無双×ソウルライク。全6章予定のうち第1〜4章がプレイ可能',
+    detail: '集団戦と1対1のボス戦を組み合わせた三人称アクション。2026年12月に全6章が完成',
   },
   {
     date: '2026.08',
