@@ -13,7 +13,7 @@ export const skillCategories: SkillCategory[] = [
   {
     category: 'その他言語',
     color: 'purple',
-    skills: ['Go', 'Java', 'Python', 'C++'],
+    skills: ['C++', 'Java', 'Python'],
   },
   {
     category: 'ツール',
