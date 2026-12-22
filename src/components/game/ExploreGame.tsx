@@ -539,10 +539,11 @@ export function ExploreGame({ onExit, bossStats }: ExploreGameProps) {
                   <div className="rounded-xl border border-white/10 p-4 font-mono text-xs space-y-2 bg-white/5"
                     style={{ animation:'explFadeIn .3s ease-out' }}>
                     {([
-                      ['ROLE',  'ゲームクライアントエンジニア / Unity開発者'],
-                      ['FOCUS', 'ゲームプレイシステム・AI・サウンド・グラフィックス'],
-                      ['ENGINE','Unity (C#)'],
-                      ['STATUS','インターン・就職機会を探しています'],
+                      ['SCHOOL','会津大学大学院 修士1年'],
+                      ['TARGET','ゲームクライアントエンジニア'],
+                      ['FOCUS', 'ゲームプレイ・AI・アニメーション・サウンド・グラフィックス'],
+                      ['TECH',  'Unity (C#)・C++・Java・Python・Blender・HLSL'],
+                      ['STATUS','2028年3月修了予定（28卒）として就職活動中'],
                     ] as [string,string][]).map(([k,v]) => (
                       <div key={k} className="flex gap-4">
                         <span className="w-16 shrink-0" style={{ color:landedDef.color }}>{k}</span>
@@ -554,8 +555,9 @@ export function ExploreGame({ onExit, bossStats }: ExploreGameProps) {
                 {show(1) && (
                   <p className="text-[#CBD5E1] text-sm leading-relaxed"
                     style={{ animation:'explFadeIn .3s ease-out' }}>
-                    主にUnityとC#を使用してゲームプレイプロトタイプを開発しており、戦闘システム・プレイヤー制御・敵AI・アニメーション制御・フィードバック設計に取り組んでいます。
+                    主にUnityとC#を使用してゲーム開発をしており、戦闘システム・プレイヤー制御・敵AI・アニメーション制御・フィードバック設計に取り組んでいます。
                     正しく動作するだけでなく、操作していて気持ちいいと感じられるゲーム体験の構築を目指しています。
+                    ゲーム開発に大きなやりがいを感じており、将来は<span className="text-[#38BDF8] font-semibold">ゲーム会社</span>で、ゲームクライアントエンジニアとして働きたいと考えています。
                   </p>
                 )}
                 <div className="grid grid-cols-2 gap-3">
@@ -694,9 +696,9 @@ export function ExploreGame({ onExit, bossStats }: ExploreGameProps) {
                 {show(0) && (
                   <p className="text-[#CBD5E1] text-sm leading-relaxed"
                     style={{ animation:'explFadeIn .3s ease-out' }}>
-                    現在、ゲーム開発・クライアントエンジニアリング分野での
-                    <span className="text-[#38BDF8] font-semibold">インターンシップやアルバイトの機会</span>を探しています。
-                    どんなことでもお気軽にご連絡ください。
+                    2028年3月修了予定（28卒）として、
+                    <span className="text-[#38BDF8] font-semibold">ゲームクライアントエンジニア職</span>を志望しています。
+                    選考・インターンシップのご案内や、作品についてのご質問など、お気軽にご連絡ください。
                   </p>
                 )}
                 {show(1) && (() => {

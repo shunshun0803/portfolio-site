@@ -1,4 +1,9 @@
 import { PixelHero } from '../components/PixelHero';
+import { projects } from '../data/projects';
+import { workAnchorId } from '../utils/anchor';
+
+// 見る側は最初の数十秒で判断するため、代表作の上位3本へ直接飛べるようにする
+const pickupWorks = projects.filter((p) => p.featured?.tagline).slice(0, 3);
 
 interface HeroProps {
   onStartBoss: () => void;
@@ -69,6 +74,39 @@ export function Hero({ onStartBoss }: HeroProps) {
               >
                 お問い合わせ
               </button>
+            </div>
+
+            {/* 代表作ショートカット */}
+            <div className="mt-8 max-w-md mx-auto md:mx-0">
+              <div className="font-pixel text-[8px] text-[#6b6a58] mb-2">PICK UP WORKS</div>
+              <div className="grid grid-cols-3 gap-2">
+                {pickupWorks.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => scrollTo(`#${workAnchorId(p.id)}`)}
+                    className="group text-left min-w-0 transition-transform duration-150 hover:-translate-y-0.5"
+                    style={{ background: 'var(--panel)', border: '2px solid var(--line)', boxShadow: '2px 2px 0 #000' }}
+                  >
+                    <div className="aspect-video overflow-hidden" style={{ background: '#05050c', borderBottom: '2px solid #000' }}>
+                      {p.thumbnail ? (
+                        <img src={p.thumbnail} alt="" className="w-full h-full object-cover opacity-85 group-hover:opacity-100" />
+                      ) : null}
+                    </div>
+                    <div className="p-1.5">
+                      {/* 日本語のタイトルはピクセルフォントだと崩れるので、ドットフォントで出す */}
+                      {/^[\x20-\x7E─]+$/.test(p.title) ? (
+                        <div className="font-pixel text-[7px] text-[#FFD200] leading-snug truncate uppercase">{p.title.split(' ─')[0]}</div>
+                      ) : (
+                        <div className="font-dot text-[10px] font-bold text-[#FFD200] leading-snug truncate">{p.title}</div>
+                      )}
+                      {p.featured?.tagline ? (
+                        <div className="font-dot text-[10px] text-[#B7B29A] leading-snug mt-0.5">{p.featured.tagline}</div>
+                      ) : null}
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 

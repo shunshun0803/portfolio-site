@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { type Project, type FeaturedDetail } from '../data/projects';
+import { type Project, type FeaturedDetail, type DeliverableLink } from '../data/projects';
 import { SkillTag } from './SkillTag';
 import { LazyProjectThumbnail as ProjectThumbnail } from './LazyProjectThumbnail';
 import { todoColor as textColor } from '../utils/todo';
+import { workAnchorId } from '../utils/anchor';
 
 interface FeaturedProjectCardProps {
   project: Project & { featured: FeaturedDetail };
@@ -30,14 +31,33 @@ export function FeaturedProjectCard({ project, index }: FeaturedProjectCardProps
   );
 
   const outcomes = outcome === undefined ? [] : Array.isArray(outcome) ? outcome : [outcome];
-  const deliverables = project.deliverables ?? [];
   const pastVideos = project.pastVideos ?? [];
 
-  const links = [
-    { label: 'GITHUB', href: project.githubUrl },
-    { label: 'DEMO',   href: project.demoUrl },
-    { label: 'VIDEO',  href: project.videoUrl },
-  ].filter((l): l is { label: string; href: string } => Boolean(l.href));
+  // 成果物リンクの指定がない作品は、動画・デモ・GitHub から同じ形のリンクを作り、
+  // 説明より先（タイトル直下）に「まず動画」が見えるようにする
+  const hasCustomDeliverables = (project.deliverables?.length ?? 0) > 0;
+  const deliverables: DeliverableLink[] = hasCustomDeliverables ? (project.deliverables ?? []) : [];
+  if (!hasCustomDeliverables) {
+    if (project.videoUrl) deliverables.push({ label: 'プレイ動画を見る', href: project.videoUrl, primary: true });
+    if (project.demoUrl) {
+      deliverables.push({
+        label: 'ブラウザで遊ぶ',
+        href: project.demoUrl,
+        note: project.demoUrl.includes('unityroom') ? 'unityroom（インストール不要）' : undefined,
+      });
+    }
+    if (project.githubUrl) deliverables.push({ label: 'ソースコードを見る', href: project.githubUrl, note: 'GitHub' });
+  }
+  const gridCols = deliverables.length >= 3 ? 'sm:grid-cols-3' : deliverables.length === 2 ? 'sm:grid-cols-2' : '';
+
+  // 成果物リンクを個別に指定した作品では、残りのリンクを下部に小さく出す
+  const links = hasCustomDeliverables
+    ? [
+        { label: 'GITHUB', href: project.githubUrl },
+        { label: 'DEMO',   href: project.demoUrl },
+        { label: 'VIDEO',  href: project.videoUrl },
+      ].filter((l): l is { label: string; href: string } => Boolean(l.href))
+    : [];
 
   const gallery = project.gallery ?? [];
   const [selected, setSelected] = useState(0);
@@ -45,7 +65,8 @@ export function FeaturedProjectCard({ project, index }: FeaturedProjectCardProps
 
   return (
     <article
-      className="pixel-panel overflow-hidden"
+      id={workAnchorId(project.id)}
+      className="pixel-panel overflow-hidden scroll-mt-24"
       style={{ borderColor: accentHex, background: '#12121e' }}
     >
       {/* Marquee */}
@@ -61,7 +82,7 @@ export function FeaturedProjectCard({ project, index }: FeaturedProjectCardProps
 
       {/* 成果物リンク（タイトル直下に置き、スマホでもスクロールせずに見つけられるようにする） */}
       {deliverables.length > 0 ? (
-        <div className="grid sm:grid-cols-3 gap-3 p-3" style={{ background: '#05050c', borderBottom: '2px solid var(--line)' }}>
+        <div className={`grid ${gridCols} gap-3 p-3`} style={{ background: '#05050c', borderBottom: '2px solid var(--line)' }}>
           {deliverables.map((d) => (
             <a
               key={d.href}
@@ -235,35 +256,37 @@ export function FeaturedProjectCard({ project, index }: FeaturedProjectCardProps
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 pt-3 mt-auto" style={{ borderTop: '2px solid var(--line)' }}>
-            {pastVideos.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span className="font-dot text-[11px] text-[#6b6a58]">補足：過去の映像</span>
-                {pastVideos.map((v) => (
-                  <a
-                    key={v.url}
-                    href={v.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-dot text-[11px] text-[#B7B29A] hover:text-[#FFD200] transition-colors duration-200"
-                  >
-                    {v.label} ↗
-                  </a>
-                ))}
-              </div>
-            ) : null}
-            {links.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-pixel text-[9px] text-[#B7B29A] hover:text-[#FFD200] transition-colors duration-200 flex items-center gap-1"
-              >
-                <span>{l.label}</span><span>↗</span>
-              </a>
-            ))}
-          </div>
+          {pastVideos.length > 0 || links.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-4 pt-3 mt-auto" style={{ borderTop: '2px solid var(--line)' }}>
+              {pastVideos.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span className="font-dot text-[11px] text-[#6b6a58]">補足：過去の映像</span>
+                  {pastVideos.map((v) => (
+                    <a
+                      key={v.url}
+                      href={v.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-dot text-[11px] text-[#B7B29A] hover:text-[#FFD200] transition-colors duration-200"
+                    >
+                      {v.label} ↗
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+              {links.map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-pixel text-[9px] text-[#B7B29A] hover:text-[#FFD200] transition-colors duration-200 flex items-center gap-1"
+                >
+                  <span>{l.label}</span><span>↗</span>
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </article>

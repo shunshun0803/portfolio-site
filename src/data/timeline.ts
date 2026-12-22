@@ -55,7 +55,7 @@ export const timeline: TimelineEvent[] = [
   {
     date: '2026.02〜03',
     title: 'サイバーエージェント Game Client College 受講',
-    detail: 'ゲームクライアントのアーキテクチャ設計を学び、Logicarta の設計改善に活用',
+    detail: 'ゲームクライアントのアーキテクチャ設計を学び、LOGICARTA の設計改善に活用',
     highlight: true,
   },
   {
