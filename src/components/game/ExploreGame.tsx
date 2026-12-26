@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { projects } from '../../data/projects';
 import { skillCategories } from '../../data/skills';
 import { socialLinks } from '../../data/links';
+import { SocialIcon } from '../SocialIcon';
 import type { BossStats } from './BossGame';
 
 interface ExploreGameProps {
@@ -707,7 +708,7 @@ export function ExploreGame({ onExit, bossStats }: ExploreGameProps) {
                     <a href={lk.href}
                       className="inline-flex items-center gap-3 px-5 py-3 rounded-lg border transition-all duration-200 hover:scale-105"
                       style={{ borderColor:lk.color+'40', background:lk.color+'12', animation:'explFadeIn .3s ease-out' }}>
-                      <span className="text-xl shrink-0" style={{ color:lk.color }}>{lk.icon}</span>
+                      <span className="shrink-0" style={{ color:lk.color }}><SocialIcon path={lk.iconPath} className="w-5 h-5" /></span>
                       <div>
                         <div className="text-[9px] font-mono text-[#94A3B8]">{lk.label}</div>
                         <div className="text-white text-sm font-medium">{lk.value}</div>
@@ -724,7 +725,7 @@ export function ExploreGame({ onExit, bossStats }: ExploreGameProps) {
                         style={{ color:'#94A3B8' }}
                         onMouseEnter={e => (e.currentTarget.style.color = lk.color)}
                         onMouseLeave={e => (e.currentTarget.style.color = '#94A3B8')}>
-                        <span>{lk.icon}</span>
+                        <SocialIcon path={lk.iconPath} />
                         <span>{lk.label}</span>
                       </a>
                     ))}

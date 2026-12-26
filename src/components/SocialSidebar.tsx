@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { socialLinks } from '../data/links';
+import { SocialIcon } from './SocialIcon';
 
 const snsLinks = socialLinks.filter((l) => !l.href.startsWith('mailto'));
 
@@ -34,7 +35,7 @@ export function SocialSidebar() {
               e.currentTarget.style.color = '#FFD200';
             }}
           >
-            {link.icon}
+            <SocialIcon path={link.iconPath} className="w-5 h-5" />
           </a>
 
           {/* Tooltip */}

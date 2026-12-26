@@ -1,6 +1,7 @@
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import { SectionTitle } from '../components/SectionTitle';
 import { GlassCard } from '../components/GlassCard';
+import { SocialIcon } from '../components/SocialIcon';
 import { socialLinks } from '../data/links';
 
 const emailLink = socialLinks.find((l) => l.href.startsWith('mailto'))!;
@@ -30,7 +31,7 @@ export function Contact() {
               className="pixel-btn inline-flex items-center gap-3 px-6 py-4 text-black"
               style={{ background: 'var(--yellow)', borderColor: '#000' }}
             >
-              <span className="text-2xl">{emailLink.icon}</span>
+              <SocialIcon path={emailLink.iconPath} className="w-6 h-6" />
               <div className="text-left">
                 <div className="font-pixel text-[8px] mb-1">{emailLink.label}</div>
                 <div className="font-dot text-sm font-bold">{emailLink.value}</div>
@@ -48,7 +49,7 @@ export function Contact() {
                   className="pixel-btn inline-flex items-center gap-2 px-3 py-2 text-[#FFD200]"
                   style={{ background: 'var(--panel)', borderColor: 'var(--yellow)' }}
                 >
-                  <span>{link.icon}</span>
+                  <SocialIcon path={link.iconPath} />
                   <span className="font-pixel text-[8px]">{link.label}</span>
                 </a>
               ))}
