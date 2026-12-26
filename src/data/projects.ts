@@ -145,9 +145,9 @@ export const projects: Project[] = [
       },
       {
         label: 'ソースコードを見る',
-        meta: 'ZIP・約2.5 MB',
+        meta: 'GitHub',
         note: 'コード閲覧用。外部素材は同梱していません',
-        href: 'https://drive.google.com/file/d/1adBILr-MP8et2lrncUryiMPmv8w6UYy9/view',
+        href: 'https://github.com/shunshun0803/archeia',
       },
     ],
     pastVideos: [
